@@ -1,68 +1,406 @@
-<Doctype html>
-<html>
-    <head>
-        <title>Contact</title>
-        <style>
-            body {
-                margin: 0;
-                padding: 0;
-            }
+<!DOCTYPE html>
+<html lang="en">
 
-            header {
-                background-color: #333;
-                color: #fff;
-                padding: 10px 0;
-                text-align: center;
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Go DevOps</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Header */
+        header {
+            background: #111827;
+            padding: 18px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #0f172a);
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        /* Main */
+        main {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* Contact Info */
+        .contact-info,
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-info h2,
+        .contact-form h2 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+
+        .contact-info p {
+            color: #4b5563;
+            line-height: 1.7;
+        }
+
+        .contact-item {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .contact-item a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Form */
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Learning section */
+        .learning {
+            background: white;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .learning h2 {
+            color: #2563eb;
+        }
+
+        .learning p {
+            color: #4b5563;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
             }
 
             nav ul {
-                list-style-type: none;
-                padding: 0;
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
             }
 
-            nav ul li {
-                display: inline;
-                margin-right: 10px;
+            .hero h1 {
+                font-size: 32px;
             }
 
-            nav ul li a {
-                color: #fff;
-                text-decoration: none;
+            .contact-container {
+                grid-template-columns: 1fr;
             }
+        }
+    </style>
+</head>
 
-            main {
-                padding: 20px;
-            }
+<body>
 
-            section {
-                margin-bottom: 20px;
-            }
+    <!-- Navigation -->
+    <header>
 
-            footer {
-                background-color: #333;
-                color: #fff;
-                text-align: center;
-                padding: 10px 0;
-                position: fixed;
-                bottom: 0;
-                width: 100%;
-            }
-        </style>
-    </head>
-    <body>
-        <header>
-            <nav>
-                <ul>
-                    <li><a href="home">Home</a></li>
-                    <li><a href="about">About</a></li>
-                    <li><a href="contact">Contact</a></li>
-                    <li><a href="courses">Courses</a></li>
-                </ul>
-            </nav>
-        </header>
+        <nav>
 
-        <main>
-            <section>
-                <h1>Contact Us</h1>
-                <p>For any doubts while learning, Join our Members only exclusive slack channel</p>
-                <a href="https://www.youtube.com/abhishekVeeramalla/join">Join Slack</a>
+            <div class="logo">
+                Go<span>DevOps</span>
+            </div>
+
+            <ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <h1>Get In Touch</h1>
+
+        <p>
+            Have questions about Go, DevOps, Docker,
+            Kubernetes or cloud technologies?
+            Feel free to connect.
+        </p>
+
+    </section>
+
+
+    <main>
+
+        <div class="contact-container">
+
+            <!-- Contact Information -->
+            <section class="contact-info">
+
+                <h2>Let's Connect</h2>
+
+                <p>
+                    This project is created as a practical learning
+                    application for Go and DevOps.
+                    You can connect through the platforms below.
+                </p>
+
+
+                <div class="contact-item">
+
+                    <strong>📧 Email</strong>
+
+                    <a href="mailto:your-email@example.com">
+                        your-email@example.com
+                    </a>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <strong>💻 GitHub</strong>
+
+                    <a href="https://github.com/" target="_blank">
+                        GitHub Profile
+                    </a>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <strong>💼 LinkedIn</strong>
+
+                    <a href="https://www.linkedin.com/" target="_blank">
+                        LinkedIn Profile
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Contact Form -->
+            <section class="contact-form">
+
+                <h2>Send a Message</h2>
+
+                <form>
+
+                    <label for="name">
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                    >
+
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                    >
+
+
+                    <label for="message">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Write your message..."
+                    ></textarea>
+
+
+                    <button type="submit">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- Learning Section -->
+        <section class="learning">
+
+            <h2>Keep Learning 🚀</h2>
+
+            <p>
+                Keep learning and practicing every day.
+                Start with Go, Git and Linux, then move towards
+                Docker, Jenkins, Kubernetes, Terraform and AWS.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Go DevOps Learning Project
+        </p>
+
+        <p>
+            Built for learning & practical DevOps experience
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

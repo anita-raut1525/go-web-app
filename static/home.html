@@ -1,91 +1,517 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+
+    <title>Home | Go DevOps</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Header */
+        header {
+            background: #111827;
+            padding: 18px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
             margin: 0;
             padding: 0;
         }
 
-        header {
-            background-color: #333;
-            color: #fff;
-            padding: 10px 0;
-            text-align: center;
-        }
-
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        nav ul li {
-            display: inline;
-            margin-right: 10px;
-        }
-
         nav ul li a {
-            color: #fff;
+            color: white;
             text-decoration: none;
+            font-weight: 500;
         }
 
-        main {
-            padding: 20px;
+        nav ul li a:hover {
+            color: #38bdf8;
         }
 
-        section {
-            margin-bottom: 20px;
-        }
-
-        footer {
-            background-color: #333;
-            color: #fff;
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #0f172a);
+            color: white;
             text-align: center;
-            padding: 10px 0;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
+            padding: 100px 20px;
         }
-    </style>    
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 0 0 20px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            margin: 5px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2563eb;
+        }
+
+        /* Main */
+        main {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #6b7280;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            color: #2563eb;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* DevOps Roadmap */
+        .roadmap {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 60px;
+        }
+
+        .roadmap h2 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 35px;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .roadmap-item {
+            background: #f8fafc;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            border-top: 4px solid #2563eb;
+        }
+
+        .roadmap-item strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .roadmap-item span {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #1d4ed8, #0f172a);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-radius: 12px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .cta a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: white;
+            color: #2563eb;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .roadmap-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
+    <!-- Navigation -->
     <header>
+
         <nav>
+
+            <div class="logo">
+                Go<span>DevOps</span>
+            </div>
+
             <ul>
-                <li><a href="home">Home</a></li>
-                <li><a href="about">About</a></li>
-                <li><a href="contact">Contact</a></li>
-                <li><a href="courses">Courses</a></li>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/clear
+                    out">About</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/contact">Contact</a></li>
             </ul>
+
         </nav>
+
     </header>
 
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>
+            Learn <span>DevOps</span> from Basics
+        </h1>
+
+        <p>
+            Learn DevOps step-by-step through practical projects,
+            hands-on practice and real-world deployment concepts.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/courses" class="btn btn-primary">
+                Explore Courses
+            </a>
+
+            <a href="/about" class="btn btn-secondary">
+                Learn More
+            </a>
+
+        </div>
+
+    </section>
+
+
     <main>
+
+        <!-- Why Learn DevOps -->
         <section>
-            <h1>Learn DevOps from Basics</h1>
-            <p>The main purpose of this website is to guide people on how to learn DevOps 
-                from basics for Free. We will provide you with the best resources to learn.
+
+            <h2 class="section-title">
+                Why Learn DevOps?
+            </h2>
+
+            <p class="section-description">
+                Understand how developers and operations teams work
+                together to build, automate, deploy and maintain
+                modern applications.
             </p>
+
+
+            <div class="features">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        💻
+                    </div>
+
+                    <h3>Learn by Doing</h3>
+
+                    <p>
+                        Practice concepts through real projects
+                        instead of only learning theory.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ⚙️
+                    </div>
+
+                    <h3>Automation</h3>
+
+                    <p>
+                        Learn how CI/CD and automation reduce
+                        manual deployment effort.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ☁️
+                    </div>
+
+                    <h3>Cloud & DevOps</h3>
+
+                    <p>
+                        Understand how applications are deployed
+                        and managed in cloud environments.
+                    </p>
+
+                </div>
+
+            </div>
+
         </section>
 
-        <section>
-            <h2>Overview</h2>
-            <p> Zero to Hero courses on all DevOps tools and popular Cloud(AWS and Azure) platform</p>
+
+        <!-- DevOps Roadmap -->
+        <section class="roadmap">
+
+            <h2>
+                DevOps Learning Roadmap
+            </h2>
+
+            <div class="roadmap-grid">
+
+                <div class="roadmap-item">
+                    <strong>1. Linux</strong>
+                    <span>System Administration</span>
+                </div>
+
+                <div class="roadmap-item">
+                    <strong>2. Git</strong>
+                    <span>Version Control</span>
+                </div>
+
+                <div class="roadmap-item">
+                    <strong>3. Docker</strong>
+                    <span>Containerization</span>
+                </div>
+
+                <div class="roadmap-item">
+                    <strong>4. Jenkins</strong>
+                    <span>CI/CD Automation</span>
+                </div>
+
+                <div class="roadmap-item">
+                    <strong>5. Kubernetes</strong>
+                    <span>Container Orchestration</span>
+                </div>
+
+                <div class="roadmap-item">
+                    <strong>6. Terraform</strong>
+                    <span>Infrastructure as Code</span>
+                </div>
+
+                <div class="roadmap-item">
+                    <strong>7. AWS</strong>
+                    <span>Cloud Computing</span>
+                </div>
+
+                <div class="roadmap-item">
+                    <strong>8. Monitoring</strong>
+                    <span>Prometheus & Grafana</span>
+                </div>
+
+            </div>
+
         </section>
 
-        <section>
-            <h2>Courses Offered</h2>
-            <p>Please look at the <a href="courses">courses</a> section.</p>  
+
+        <!-- Call To Action -->
+        <section class="cta">
+
+            <h2>
+                Ready to Start Your DevOps Journey?
+            </h2>
+
+            <p>
+                Explore the available courses and start learning
+                DevOps tools one step at a time.
+            </p>
+
+            <a href="/courses">
+                View Courses
+            </a>
+
         </section>
+
     </main>
 
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; Abhishek.Veeramalla</p>
+
+        <p>
+            Go DevOps Learning Project
+        </p>
+
+        <p>
+            Learn • Practice • Automate • Deploy 🚀
+        </p>
+
     </footer>
+
 </body>
+
 </html>

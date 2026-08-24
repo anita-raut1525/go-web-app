@@ -1,90 +1,392 @@
-<Docktype html>
-<html>
-    <head>
-        <title>About</title>
-        <style>
-            body {
-                margin: 0;
-                padding: 0;
-            }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-            header {
-                background-color: #333;
-                color: #fff;
-                padding: 10px 0;
-                text-align: center;
+    <title>About | Go DevOps App</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Header */
+        header {
+            background: #111827;
+            padding: 18px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #0f172a);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        /* Main */
+        main {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        /* About */
+        .about {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+        }
+
+        .about h2 {
+            color: #2563eb;
+        }
+
+        .about p {
+            line-height: 1.8;
+            color: #4b5563;
+        }
+
+        /* Skills */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* DevOps Journey */
+        .journey {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+        }
+
+        .journey-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .journey-item {
+            padding: 18px;
+            background: #f8fafc;
+            border-left: 5px solid #2563eb;
+            border-radius: 6px;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
             }
 
             nav ul {
-                list-style-type: none;
-                padding: 0;
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
             }
 
-            nav ul li {
-                display: inline;
-                margin-right: 10px;
+            .hero h1 {
+                font-size: 32px;
             }
 
-            nav ul li a {
-                color: #fff;
-                text-decoration: none;
+            .skills {
+                grid-template-columns: 1fr;
             }
 
-            main {
-                padding: 20px;
+            .journey-list {
+                grid-template-columns: 1fr;
             }
+        }
+    </style>
+</head>
 
-            section {
-                margin-bottom: 20px;
-            }
+<body>
 
-            footer {
-                background-color: #333;
-                color: #fff;
-                text-align: center;
-                padding: 10px 0;
-                position: fixed;
-                bottom: 0;
-                width: 100%;
-            }
-        </style>
-    </head>
-    <body>
-        <header>
-            <nav>
-                <ul>
-                    <li><a href="home">Home</a></li>
-                    <li><a href="about">About</a></li>
-                    <li><a href="contact">Contact</a></li>
-                    <li><a href="courses">Courses</a></li>
-                </ul>
-            </nav>
-        </header>
+    <!-- Navigation -->
+    <header>
+        <nav>
 
-        <main>
-            <section>
-                <h1>About the Author</h1>
-                <p>Hi Everyone, My name is Abhishek and welcome to my channel :)</p>
+            <div class="logo">
+                Go<span>DevOps</span>
+            </div>
 
-                    <p>    I am an opensource enthusiast and a great believer in sharing knowledge. </p>
-                        <p>  I have my footprints in popular opensource projects like Argo CD, Argo CD Operator, Argo Rollouts Manager, GitOps Operator, F5 Ingress Controller, Nginx Ingress Controller by Nginx and others. </p>
-                    
-                            <p> Apart from working with Red Hat as a GitOps product lead, I also hold below positions in OpenSource communities</p>
-                                <p>  - Maintainer of Argo CD Operator</p>
-                                    <p> - Creator of Argo Rollouts Manager</p>
-                                        <p> - Maintainer of RedHat Developer (GitOps operator)</p>
-                                            <p> - Member of Argo Project</p>
-                                                <p> - Member of Argo SIG Security</p>
-                    
-                                                    <p> If you want to learn complete devops for free with practical projects, checkout the playlist</p>
-                                                        <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa"> Playlists</a></p>
-                    
-                                                            <p> Please subscribe to the channel to keep learning and growing together. Thanks :)</p>
-            </section>
-        </main>
+            <ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
 
-        <footer>
-            <p>&copy; Abhishek.Veeramalla</p>
-        </footer>
-    </body>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>About This Project</h1>
+
+        <p>
+            A simple Go Web Application created to learn
+            modern software development and DevOps practices.
+        </p>
+
+    </section>
+
+
+    <main>
+
+        <!-- About -->
+        <section class="about">
+
+            <h2>Welcome 👋</h2>
+
+            <p>
+                This project is a simple web application built using
+                the Go programming language. It demonstrates how a
+                backend web server can handle HTTP requests and serve
+                HTML pages to users.
+            </p>
+
+            <p>
+                The main purpose of this project is not only to learn Go,
+                but also to understand how an application moves through
+                a complete DevOps lifecycle — from source code to
+                containerization, CI/CD and cloud deployment.
+            </p>
+
+        </section>
+
+
+        <!-- Technologies -->
+        <h2 class="section-title">
+            Technologies Used
+        </h2>
+
+        <section class="skills">
+
+            <div class="skill-card">
+                <h3>🐹 Go</h3>
+                <p>
+                    Backend web application and HTTP server.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>🐙 Git & GitHub</h3>
+                <p>
+                    Source code management and version control.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>🐳 Docker</h3>
+                <p>
+                    Containerizing the Go application.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>🔨 Jenkins</h3>
+                <p>
+                    Automating the CI/CD pipeline.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>☸️ Kubernetes</h3>
+                <p>
+                    Container orchestration and deployment.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>☁️ AWS</h3>
+                <p>
+                    Running and deploying the application in cloud.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- DevOps Journey -->
+        <section class="journey">
+
+            <h2>DevOps Journey</h2>
+
+            <p>
+                The application will gradually be integrated with
+                different DevOps tools to understand a real-world
+                deployment workflow.
+            </p>
+
+            <div class="journey-list">
+
+                <div class="journey-item">
+                    <strong>1. Development</strong>
+                    <br>
+                    Build the application using Go.
+                </div>
+
+                <div class="journey-item">
+                    <strong>2. Version Control</strong>
+                    <br>
+                    Push source code to GitHub.
+                </div>
+
+                <div class="journey-item">
+                    <strong>3. Containerization</strong>
+                    <br>
+                    Create a Docker image.
+                </div>
+
+                <div class="journey-item">
+                    <strong>4. CI/CD</strong>
+                    <br>
+                    Automate build and deployment using Jenkins.
+                </div>
+
+                <div class="journey-item">
+                    <strong>5. Kubernetes</strong>
+                    <br>
+                    Deploy and manage containers.
+                </div>
+
+                <div class="journey-item">
+                    <strong>6. Cloud</strong>
+                    <br>
+                    Deploy the application on AWS.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Go DevOps Learning Project
+        </p>
+
+        <p>
+            Built for learning & practical DevOps experience
+        </p>
+
+    </footer>
+
+</body>
 </html>

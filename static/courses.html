@@ -1,92 +1,548 @@
-<DocType html>
+<!DOCTYPE html>
+<html lang="en">
 
-<html>
-    <head>
-        <title>Learn DevOps from Basics</title>
-        <style>
-            body {
-                margin: 0;
-                padding: 0;
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Courses | Go DevOps</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Header */
+        header {
+            background: #111827;
+            padding: 18px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #0f172a);
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* Main */
+        main {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 55px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .course-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .course-card h3 {
+            color: #2563eb;
+            margin: 10px 0;
+        }
+
+        .course-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .course-card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .course-card a:hover {
+            background: #1d4ed8;
+        }
+
+        /* Learning Path */
+        .learning-path {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+        }
+
+        .learning-path h2 {
+            color: #2563eb;
+            text-align: center;
+        }
+
+        .path {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .path-item {
+            background: #f8fafc;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            border-top: 4px solid #2563eb;
+        }
+
+        .path-item strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .path-item span {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+
+            .course-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            header {
-                background-color: #333;
-                color: #fff;
-                padding: 10px 0;
-                text-align: center;
+            .path {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
             }
 
             nav ul {
-                list-style-type: none;
-                padding: 0;
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
             }
 
-            nav ul li {
-                display: inline;
-                margin-right: 10px;
+            .hero h1 {
+                font-size: 32px;
             }
 
-            nav ul li a {
-                color: #fff;
-                text-decoration: none;
+            .course-grid {
+                grid-template-columns: 1fr;
             }
 
-            main {
-                padding: 20px;
+            .path {
+                grid-template-columns: 1fr;
             }
+        }
+    </style>
+</head>
 
-            section {
-                margin-bottom: 20px;
-            }
+<body>
 
-            footer {
-                background-color: #333;
-                color: #fff;
-                text-align: center;
-                padding: 10px 0;
-                position: fixed;
-                bottom: 0;
-                width: 100%;
-            }
-        </style>
-    </head>
-    <body>
-        <header>
-            <nav>
-                <ul>
-                    <li><a href="home">Home</a></li>
-                    <li><a href="about">About</a></li>
-                    <li><a href="contact">Contact</a></li>
-                    <li><a href="courses">Courses</a></li>
-                </ul>
-            </nav>
-        </header>
+    <!-- Navigation -->
+    <header>
 
-        <main>
-            <section>
-                <h1>Learn DevOps from Basics</h1>
-                <p>DevOps is a set of practices that combines software development (Dev) and IT operations (Ops)</p>
-                <p>It aims to shorten the systems development life cycle and provide continuous delivery with high software quality. DevOps is complementary with Agile software development; several DevOps aspects came from Agile methodology</p>    
+        <nav>
 
-                <h2>Main Tutorials</h2>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa">DevOps Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvLNOxX0RfndiYSt1Le9azze">AWS Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx9xR">Azure Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf">Terraform Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKwTyYNJCUwGPvql0TrsPgv">Python Zero to Hero</a></p>
+            <div class="logo">
+                Go<span>DevOps</span>
+            </div>
 
-                <h2>Additional Tutorials</h2>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKv4MFW35XRskZbQbrt6ep-">Networking Fundamentals</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvLxd5nmtmORCmhD5jkrNbuE">Ansible Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKu7OZpgj1-MzJFqZ8RBp6f">GitOps Zero to Hero</a></p>
+            <ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
 
-                <h2>Troubleshooting Tutorials</h2>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIrFBI1farpLS_OSUBXJMLX">Troubleshooting Kubernetes</a></p>
-            </section>
-        </main>
+        </nav>
 
-        <footer>
-            <p>&copy; Abhishek.Veeramalla</p>
-        </footer>
-    </body>
+    </header>
+
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <h1>Learn DevOps from Basics</h1>
+
+        <p>
+            Learn DevOps step-by-step — from Linux, Git and networking
+            to Docker, Kubernetes, Terraform, CI/CD and cloud.
+        </p>
+
+    </section>
+
+
+    <main>
+
+        <!-- Main Courses -->
+        <h2 class="section-title">
+            Core DevOps Courses
+        </h2>
+
+        <section class="course-grid">
+
+            <div class="course-card">
+
+                <div class="course-icon">🚀</div>
+
+                <h3>DevOps Zero to Hero</h3>
+
+                <p>
+                    Learn DevOps concepts, tools and practical
+                    implementation from beginner to advanced level.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-icon">☁️</div>
+
+                <h3>AWS Zero to Hero</h3>
+
+                <p>
+                    Learn AWS cloud services and understand how
+                    applications are deployed in the cloud.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvLNOxX0RfndiYSt1Le9azze"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-icon">🏗️</div>
+
+                <h3>Terraform Zero to Hero</h3>
+
+                <p>
+                    Learn Infrastructure as Code and automate
+                    cloud infrastructure using Terraform.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-icon">🔧</div>
+
+                <h3>Ansible Zero to Hero</h3>
+
+                <p>
+                    Learn configuration management and server
+                    automation using Ansible.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvLxd5nmtmORCmhD5jkrNbuE"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-icon">🔀</div>
+
+                <h3>GitOps Zero to Hero</h3>
+
+                <p>
+                    Understand GitOps principles and modern
+                    Kubernetes deployment practices.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKu7OZpgj1-MzJFqZ8RBp6f"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-icon">🌐</div>
+
+                <h3>Networking Fundamentals</h3>
+
+                <p>
+                    Learn networking fundamentals required for
+                    cloud and DevOps engineering.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKv4MFW35XRskZbQbrt6ep-"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Additional Courses -->
+        <h2 class="section-title">
+            Additional Learning
+        </h2>
+
+        <section class="course-grid">
+
+            <div class="course-card">
+
+                <div class="course-icon">🐍</div>
+
+                <h3>Python Zero to Hero</h3>
+
+                <p>
+                    Learn Python fundamentals useful for automation
+                    and DevOps scripting.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKwTyYNJCUwGPvql0TrsPgv"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-icon">🔵</div>
+
+                <h3>Azure Zero to Hero</h3>
+
+                <p>
+                    Explore Microsoft Azure cloud services and
+                    DevOps concepts.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx9xR"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-icon">☸️</div>
+
+                <h3>Kubernetes Troubleshooting</h3>
+
+                <p>
+                    Learn how to identify and troubleshoot common
+                    Kubernetes production issues.
+                </p>
+
+                <a
+                    href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIrFBI1farpLS_OSUBXJMLX"
+                    target="_blank">
+                    Start Learning
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Learning Path -->
+        <section class="learning-path">
+
+            <h2>Recommended DevOps Learning Path</h2>
+
+            <div class="path">
+
+                <div class="path-item">
+                    <strong>1. Linux</strong>
+                    <span>Operating System</span>
+                </div>
+
+                <div class="path-item">
+                    <strong>2. Git</strong>
+                    <span>Version Control</span>
+                </div>
+
+                <div class="path-item">
+                    <strong>3. Docker</strong>
+                    <span>Containers</span>
+                </div>
+
+                <div class="path-item">
+                    <strong>4. Jenkins</strong>
+                    <span>CI/CD</span>
+                </div>
+
+                <div class="path-item">
+                    <strong>5. Kubernetes</strong>
+                    <span>Orchestration</span>
+                </div>
+
+                <div class="path-item">
+                    <strong>6. Terraform</strong>
+                    <span>Infrastructure as Code</span>
+                </div>
+
+                <div class="path-item">
+                    <strong>7. AWS</strong>
+                    <span>Cloud</span>
+                </div>
+
+                <div class="path-item">
+                    <strong>8. Monitoring</strong>
+                    <span>Prometheus & Grafana</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Go DevOps Learning Project
+        </p>
+
+        <p>
+            Learn • Practice • Automate • Deploy 🚀
+        </p>
+
+    </footer>
+
+</body>
+
 </html>
