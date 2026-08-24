@@ -1,0 +1,39 @@
+
+pipeline {
+
+    agent any
+
+    environment {
+        IMAGE_NAME = "web-app"
+        IMAGE_TAG = "v1"
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/anita-raut1525/go-web-app.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'docker build -t $IMAGE_NAME:$IMAGE_TAG .'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                sh '''
+                    docker rm -f $IMAGE_NAME || true
+
+                    docker run -d \
+                    --name $IMAGE_NAME \
+                    -p 8080:8080 \
+                    $IMAGE_NAME:$IMAGE_TAG
+                '''
+            }
+        }
+    }
+}
